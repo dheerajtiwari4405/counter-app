@@ -1,60 +1,97 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  user-select: none; /* Long press par text select hone se rokne ke liye */
 }
-body{
-    font-family: 'Poppins', sans-serif;
-    background: #112b1d;
-    align-items: center;
-    justify-content: center;
-    display: flex;
-    height: 100vh;
-    width: 100vw;
+
+.counter-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 25px;
+  width: 92%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
-.container{
-    background: #894848;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    width: 400px;
-    height: 300px;
-    
-}.sho{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 50%;
-    width: 80%;
-    border: 2px solid #f08282;
-    border-radius: 5px;
-    margin: 20px auto;
-    font-size: 90px;
-    color: #fff;
-    
+
+.sho {
+  font-size: 4.5rem;
+  font-weight: 800;
+  margin: 5px 0 15px 0;
+  letter-spacing: 2px;
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+  display: inline-block;
 }
-.btnn{
-    cursor: pointer;
-    margin: 32px auto;
-    justify-content: space-around;
-    display: flex
+
+.pop-up { transform: scale(1.22); }
+.pop-down { transform: scale(0.85); }
+
+/* Target pura hone par glow animation */
+.target-reached {
+  animation: pulseGlow 0.8s ease-in-out infinite alternate;
 }
-@media (max-width: 500px) {
-    .container {
-        width: 90%;
-        height: auto;
-    }
-    .sho {
-        font-size: 60px;
-        width: 90%;
-    }
-    .btnn {
-        flex-direction: column;
-        gap: 10px;
-    }
+
+@keyframes pulseGlow {
+  from { text-shadow: 0 0 10px #facc15; }
+  to { text-shadow: 0 0 25px #facc15, 0 0 35px #eab308; }
 }
-@media (max-width: 300px) {
-    .sho {
-        font-size: 40px;
-    }
+
+.btnn {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.custom-btn {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: transform 0.1s ease;
+}
+
+.custom-btn:active {
+  transform: scale(0.92);
+}
+
+/* Step aur Target inputs ka design */
+.settings-box {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.custom-input {
+  width: 65px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 3px;
+  margin-left: 5px;
+}
+
+.history-list {
+  margin-top: 15px;
+  max-height: 95px;
+  overflow-y: auto;
+  text-align: left;
+  font-size: 0.85rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  padding: 10px;
 }
